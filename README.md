@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # baithigiuaky
 
 A new Flutter project.
@@ -15,3 +16,7 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+=======
+# NguyenTuLeThien_2380602099
+NguyenTuLeThien_2380602099
+>>>>>>> 70c35ad0b67c1163c5a371fb92c9b408829eab13
