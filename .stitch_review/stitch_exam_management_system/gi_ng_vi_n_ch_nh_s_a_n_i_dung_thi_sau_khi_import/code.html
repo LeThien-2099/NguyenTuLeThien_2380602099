@@ -1,0 +1,475 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giảng viên: Chỉnh sửa nội dung đề thi sau khi import — EduExam</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#82F5C1',
+        'light-on-secondary-container': '#002114',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9F9F9',
+        'light-on-background': '#1A1C1C',
+        'light-surface': '#F9F9F9',
+        'light-surface-dim': '#DADADA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F4',
+        'light-surface-container': '#EEEEEE',
+        'light-surface-container-high': '#E8E8E8',
+        'light-surface-container-highest': '#E2E2E2',
+        'light-on-surface': '#1A1C1C',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2F3131',
+        'light-inverse-on-surface': '#F0F1F1',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#68DBA9',
+        'dark-on-secondary': '#003825',
+        'dark-secondary-container': '#25A475',
+        'dark-on-secondary-container': '#002114',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121414',
+        'dark-on-background': '#E2E2E2',
+        'dark-surface': '#121414',
+        'dark-surface-dim': '#121414',
+        'dark-surface-bright': '#37393A',
+        'dark-surface-container-lowest': '#0C0F0F',
+        'dark-surface-container-low': '#1A1C1C',
+        'dark-surface-container': '#1E2020',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333535',
+        'dark-on-surface': '#E2E2E2',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E2E2',
+        'dark-inverse-on-surface': '#2F3131',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Compact Sidebar -->
+    <aside class="w-full lg:w-[220px] shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">EduExam</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Cổng Giảng viên</span>
+          </div>
+        </div>
+
+        <nav aria-label="Điều hướng chính" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="../import-exam/ImportDeThi.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Import đề thi</span>
+          </a>
+          <a href="../review-publish-exam/ChinhSuaVaXuatBanDeThi.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">rate_review</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Đề thi &amp; Xuất bản</span>
+          </a>
+          <a href="../exam-statistics/ThongKeKetQuaSauKhiThi.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Thống kê kết quả</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex p-gutter-lg border-t border-light-outline-variant flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">TS. Nguyễn Minh Tuấn</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Khoa CNTT · ĐH Bách Khoa</span>
+        </div>
+        <a href="../auth/DangNhap.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change w-fit">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">logout</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Đăng xuất</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="min-h-16 px-gutter-xl py-gutter-md bg-light-surface-container-lowest border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Xem trước &amp; Chỉnh sửa đề thi</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant" data-design-text-token="mono-sm">Học kỳ I · 2026–2027</span>
+        </div>
+      </header>
+
+      <main class="p-gutter-xl max-w-5xl w-full flex flex-col gap-section">
+        <!-- Exam Control & Publish Header Card -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface" data-design-text-token="mono-sm">CS204-GK1</span>
+                <!-- COMPONENT: badge-warning -->
+                <span id="exam-publish-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-tertiary-container text-light-on-tertiary-container">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">edit_document</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Bản nháp · Chưa xuất bản</span>
+                </span>
+              </div>
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                Đề thi Giữa kỳ — Cơ sở dữ liệu
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+                50 câu hỏi trắc nghiệm · Thời gian làm bài: 60 phút · Hoán vị câu hỏi &amp; đáp án: Đang bật
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="filterQuestions(&#39;spelling&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md text-light-tertiary" aria-hidden="true">spellcheck</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Rà soát lỗi chính tả (2)</span>
+              </button>
+
+              <!-- COMPONENT: button-primary -->
+              <button id="btn-publish-exam" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="togglePublishExam()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Xuất bản &amp; Cho phép thi</span>
+              </button>
+            </div>
+          </header>
+
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <p id="publish-status-note" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Sinh viên chỉ có thể thấy và bắt đầu làm bài sau khi giảng viên nhấn Xuất bản đề thi.
+            </p>
+            <div class="flex items-center gap-gutter-xs">
+              <button id="filter-all-btn" type="button" onclick="filterQuestions(&#39;all&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-variant text-light-on-surface font-label text-label-md">
+                <span data-design-text-token="label-md">Tất cả (50)</span>
+              </button>
+              <button id="filter-spell-btn" type="button" onclick="filterQuestions(&#39;spelling&#39;)" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+                <span data-design-text-token="label-md">Nghi ngờ chính tả (2)</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Question Review & Edit List -->
+        <section class="flex flex-col gap-gutter-lg max-w-4xl">
+          <!-- Question 01: Spelling Warning + Quick Fix -->
+          <article data-spelling="true" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Câu 01</span>
+                <!-- COMPONENT: badge-warning -->
+                <span id="q1-spell-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-tertiary-container text-light-on-tertiary-container">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">spellcheck</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">1 lỗi chính tả</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button id="q1-fix-btn" type="button" onclick="fixSpellingQ1()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-tertiary-container text-light-on-tertiary-container hover:opacity-90 font-label text-label-md transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">auto_fix_high</span>
+                  <span data-design-text-token="label-md">Sửa &#34;dử liệu&#34; → &#34;dữ liệu&#34;</span>
+                </button>
+                <!-- COMPONENT: button-icon -->
+                <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Chỉnh sửa Câu 01" onclick="toggleEdit(&#39;q1-editor&#39;)" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">edit</span>
+                </button>
+              </div>
+            </header>
+
+            <p id="q1-text" class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+              Hãy xác định mục tiêu chính của việc chuẩn hóa lược đồ quan hệ lên dạng chuẩn 3NF để đảm bảo tính toàn vẹn thực thể và tránh dư thừa <mark class="bg-light-tertiary-container text-light-on-tertiary-container px-gutter-xs rounded">dử liệu</mark>.
+            </p>
+
+            <!-- Inline Edit Box (hidden by default) -->
+            <div id="q1-editor" hidden class="flex flex-col gap-gutter-sm p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+              <label for="q1-textarea" class="font-label text-label-md text-light-on-surface">Chỉnh sửa nội dung Câu 01</label>
+              <textarea id="q1-textarea" rows="2" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface p-gutter-sm focus:border-light-primary focus:ring-0">Hãy xác định mục tiêu chính của việc chuẩn hóa lược đồ quan hệ lên dạng chuẩn 3NF để đảm bảo tính toàn vẹn thực thể và tránh dư thừa dữ liệu.</textarea>
+              <div class="flex justify-end gap-gutter-sm">
+                <button type="button" onclick="toggleEdit(&#39;q1-editor&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface">Hủy</button>
+                <button type="button" onclick="saveEditQ1()" class="px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Lưu câu hỏi</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">A.</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Tăng số lượng bảng phụ thuộc hàm</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-secondary-container border border-light-secondary flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-secondary-container">B.</span>
+                  <span class="font-body text-body-md text-light-on-secondary-container" data-design-text-token="body-md">Loại bỏ phụ thuộc bắc cầu vào khóa chính</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-light-on-secondary-container" aria-label="Đáp án đúng">check_circle</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">C.</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Gộp toàn bộ thuộc tính về một bảng duy nhất</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">D.</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Cho phép khóa ngoại nhận giá trị không xác định</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Question 02: Clean -->
+          <article data-spelling="false" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Câu 02</span>
+                <!-- COMPONENT: badge-success -->
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Không có lỗi</span>
+                </span>
+              </div>
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Chỉnh sửa Câu 02" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md">edit</span>
+              </button>
+            </header>
+
+            <p class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+              Phép toán nào trong đại số quan hệ được sử dụng để lọc ra các bộ (tuple) thỏa mãn một điều kiện logic cho trước?
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+              <div class="p-gutter-sm rounded bg-light-secondary-container border border-light-secondary flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-secondary-container">A.</span>
+                  <span class="font-body text-body-md text-light-on-secondary-container" data-design-text-token="body-md">Phép chọn (Selection — σ)</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-light-on-secondary-container" aria-label="Đáp án đúng">check_circle</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">B.</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Phép chiếu (Projection — π)</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">C.</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Tích Đề-các (Cartesian Product — ×)</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">D.</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Phép kết nối tự nhiên (Natural Join — ⋈)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Question 03: Spelling Warning -->
+          <article data-spelling="true" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Câu 03</span>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-tertiary-container text-light-on-tertiary-container">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">spellcheck</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">1 lỗi chính tả</span>
+                </span>
+              </div>
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Chỉnh sửa Câu 03" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md">edit</span>
+              </button>
+            </header>
+
+            <p class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+              Trong ngôn ngữ SQL, từ khóa nào đi kèm với câu lệnh <mark class="bg-light-tertiary-container text-light-on-tertiary-container px-gutter-xs rounded">SELCET</mark> để loại bỏ các dòng dữ liệu trùng lặp trong kết quả trả về?
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">A.</span>
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">UNIQUE</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">B.</span>
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">GROUP BY</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-secondary-container border border-light-secondary flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-secondary-container">C.</span>
+                  <span class="font-mono text-mono-sm text-light-on-secondary-container" data-design-text-token="mono-sm">DISTINCT</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-light-on-secondary-container" aria-label="Đáp án đúng">check_circle</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">D.</span>
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">HAVING</span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    var isPublished = false;
+
+    function togglePublishExam() {
+      isPublished = !isPublished;
+      var badge = document.getElementById('exam-publish-badge');
+      var btn = document.getElementById('btn-publish-exam');
+      var note = document.getElementById('publish-status-note');
+
+      if (isPublished) {
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container';
+        badge.innerHTML = '<span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span><span class="font-label text-label-sm" data-design-text-token="label-sm">Đã xuất bản · Đang mở thi</span>';
+        btn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary border border-light-secondary hover:opacity-90 transition-opacity duration-state-change';
+        btn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Đang cho phép thi</span>';
+        note.textContent = 'Đề thi đã được xuất bản. Sinh viên lớp CS204 có thể bắt đầu làm bài ngay bây giờ.';
+      } else {
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-tertiary-container text-light-on-tertiary-container';
+        badge.innerHTML = '<span class="material-symbols-outlined text-label-md" aria-hidden="true">edit_document</span><span class="font-label text-label-sm" data-design-text-token="label-sm">Bản nháp · Chưa xuất bản</span>';
+        btn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change';
+        btn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Xuất bản &amp; Cho phép thi</span>';
+        note.textContent = 'Sinh viên chỉ có thể thấy và bắt đầu làm bài sau khi giảng viên nhấn Xuất bản đề thi.';
+      }
+    }
+
+    function filterQuestions(mode) {
+      var cards = document.querySelectorAll('article[data-spelling]');
+      var btnAll = document.getElementById('filter-all-btn');
+      var btnSpell = document.getElementById('filter-spell-btn');
+      cards.forEach(function(card) {
+        if (mode === 'all') {
+          card.hidden = false;
+        } else {
+          card.hidden = card.getAttribute('data-spelling') !== 'true';
+        }
+      });
+      if (mode === 'all') {
+        btnAll.className = 'px-gutter-sm py-gutter-xs rounded bg-light-surface-variant text-light-on-surface font-label text-label-md';
+        btnSpell.className = 'px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md';
+      } else {
+        btnSpell.className = 'px-gutter-sm py-gutter-xs rounded bg-light-surface-variant text-light-on-surface font-label text-label-md';
+        btnAll.className = 'px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md';
+      }
+    }
+
+    function fixSpellingQ1() {
+      var q1Text = document.getElementById('q1-text');
+      var q1Badge = document.getElementById('q1-spell-badge');
+      var q1FixBtn = document.getElementById('q1-fix-btn');
+      q1Text.textContent = 'Hãy xác định mục tiêu chính của việc chuẩn hóa lược đồ quan hệ lên dạng chuẩn 3NF để đảm bảo tính toàn vẹn thực thể và tránh dư thừa dữ liệu.';
+      q1Badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container';
+      q1Badge.innerHTML = '<span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span><span class="font-label text-label-sm" data-design-text-token="label-sm">Đã sửa chính tả</span>';
+      q1FixBtn.hidden = true;
+    }
+
+    function toggleEdit(id) {
+      var el = document.getElementById(id);
+      el.hidden = !el.hidden;
+    }
+
+    function saveEditQ1() {
+      var val = document.getElementById('q1-textarea').value;
+      document.getElementById('q1-text').textContent = val;
+      document.getElementById('q1-editor').hidden = true;
+    }
+  </script>
+
+
+</body></html>
